@@ -1,0 +1,8 @@
+".\Obj\main.obj",
+".\Obj\tm1638.obj",
+".\Obj\global_var.obj",
+".\Obj\hardware_drv.obj",
+".\Obj\edge.obj",
+".\Obj\STARTUP.obj" 
+TO ".\Obj\Uart2_Str" 
+PRINT(".\Lis\Uart2_Str.m51") RAMSIZE(256) 

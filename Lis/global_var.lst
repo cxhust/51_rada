@@ -1,0 +1,33 @@
+C51 COMPILER V9.52.0.0   GLOBAL_VAR                                                        10/11/2026 20:10:54 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE GLOBAL_VAR
+OBJECT MODULE PLACED IN .\Obj\global_var.obj
+COMPILER INVOKED BY: d:\Keil_v5C51\C51\BIN\C51.EXE global_var.c BROWSE INCDIR(.\Application\Header) DEBUG OBJECTEXTEND P
+                    -RINT(.\Lis\global_var.lst) TABS(2) OBJECT(.\Obj\global_var.obj)
+
+line level    source
+
+   1          
+   2          #include "global_var.h"
+   3          
+   4          bit HaveTast=0;           //任务标记
+   5          
+   6          struct UARTGET uart_rev;
+   7          
+   8          uchar  xdata cmd1[]="AT+TX=001000000000,000b,G255-S255xx\r\n";
+   9          uchar  xdata cmd2[]="AT+TX=FFFFFFFFFFFF,000b,G111-S222xx\r\n";
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =     76    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     42    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      1    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

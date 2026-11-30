@@ -1,0 +1,1 @@
+"Application\Startup\STARTUP.A51" SET (SMALL) DEBUG PRINT(.\Lis\STARTUP.lst) OBJECT(.\Obj\STARTUP.obj) EP

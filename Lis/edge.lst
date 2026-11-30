@@ -1,0 +1,61 @@
+C51 COMPILER V9.52.0.0   EDGE                                                              10/11/2026 13:58:24 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE EDGE
+OBJECT MODULE PLACED IN .\Obj\edge.obj
+COMPILER INVOKED BY: d:\Keil_v5C51\C51\BIN\C51.EXE edge.c BROWSE INCDIR(.\Application\Header) DEBUG OBJECTEXTEND PRINT(.
+                    -\Lis\edge.lst) TABS(2) OBJECT(.\Obj\edge.obj)
+
+line level    source
+
+   1          #define  uchar   unsigned char 
+   2          #define TRUE    1
+   3          #define  FALSE  0
+   4          struct EDGE{
+   5            uchar  up;
+   6            uchar down;
+   7           };
+   8          struct EDGE   edge;
+   9          
+  10          void edge_test(struct EDGE *p,bit pin)
+  11          {
+  12   1        static uchar  state=0;
+  13   1        switch(state)
+  14   1        {
+  15   2          case 0://wait down skip
+  16   2                 if(pin==0)
+  17   2                 {
+  18   3                   p->down=TRUE;
+  19   3                   state=1;
+  20   3                  }
+  21   2                break;
+  22   2          case 1://wait up skip
+  23   2                 if(pin==1)
+  24   2                 {
+  25   3                   p->up=TRUE;
+  26   3                   state=0;
+  27   3                   }
+  28   2                break;
+  29   2          default:state=0;break;    
+  30   2         }
+  31   1       }
+  32           void edge_init(struct EDGE *p)
+  33           {
+  34   1         p->up=FALSE;
+  35   1         p->down=FALSE;
+  36   1        }
+  37            
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     47    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      3    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----       1
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

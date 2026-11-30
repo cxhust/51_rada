@@ -1,0 +1,1 @@
+"global_var.c" BROWSE INCDIR(.\Application\Header) DEBUG OBJECTEXTEND PRINT(.\Lis\global_var.lst) TABS (2) OBJECT(.\Obj\global_var.obj)

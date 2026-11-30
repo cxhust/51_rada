@@ -1,0 +1,1 @@
+"edge.c" BROWSE INCDIR(.\Application\Header) DEBUG OBJECTEXTEND PRINT(.\Lis\edge.lst) TABS (2) OBJECT(.\Obj\edge.obj)
