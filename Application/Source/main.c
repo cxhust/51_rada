@@ -59,6 +59,7 @@
  
  
 sbit  LEDx=P4^5;
+sbit  Monitor_bit=P0^7;
  
  #define  BUFF_LEN     40
  
@@ -285,6 +286,20 @@ void WatchDogClear(void)
 	// CLR_WDT = 1:看门狗将重新计数
 }
  
+uchar  Monitor_Enable(void)
+{
+	static  uchar i=0;
+	if(Monitor_bit==0)
+	{
+		i++;
+   return TRUE;
+   }
+  else
+	{
+		i++;
+	 return FALSE;	 
+   }
+ }
 void main(void)
 {
 	//TM1638_Init();				//TM1638初始化
@@ -307,6 +322,7 @@ void main(void)
 		//watch_dog_feed();
 		//LEDx=bit_test(SENSOR);
 		// WatchDogClear();
+		Monitor_Enable();
 		edge_test(&edge,LD_PIN);
 		if(edge.up==TRUE)
 		{
