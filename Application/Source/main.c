@@ -300,13 +300,13 @@ void main(void)
 	uart_rev_init(&uart_rev);
 	//watch_dog_enable();
 	edge_init(&edge);
-	WatchDogInit();
+	//WatchDogInit();
  	while(1)
 	{
 	 	//Uart2_Process();		//串口任务处理
 		//watch_dog_feed();
 		//LEDx=bit_test(SENSOR);
-		 WatchDogClear();
+		// WatchDogClear();
 		edge_test(&edge,LD_PIN);
 		if(edge.up==TRUE)
 		{
