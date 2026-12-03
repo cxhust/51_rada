@@ -170,7 +170,7 @@ void  id_read(void)
 {
 	uchar  group_id=0;
 	uchar self_id=0;
-	group_id=~P0;//读取P0状态位
+	group_id=(~P0)&(0x7f);//读取P0状态位
 	self_id=~P2;//读取P2状态位
 	_nop_();
 	//接收节点的地址
@@ -191,7 +191,7 @@ void  id_read_x(uchar  cmd1[])
 {
 	uchar  group_id=0;
 	uchar self_id=0;
-	group_id=~P0;//读取P0状态位
+	group_id=(~P0)&(0x7f);//读取P0状态位
 	self_id=~P2;//读取P2状态位
 	_nop_();
 	//接收节点的地址
@@ -211,7 +211,7 @@ void  id_read_x2(uchar  cmd1[])
 {
 	uchar  group_id=0;
 	uchar self_id=0;
-	group_id=~P0;//读取P0状态位
+	group_id=(~P0)&(0x7f);//读取P0状态位
 	self_id=~P2;//读取P2状态位
 	_nop_();
 	//接收节点的地址
@@ -332,8 +332,8 @@ void main(void)
 			cmd2[33]='A';
 			cmd2[34]='A';
 			Uart2_SendString(cmd1);
-		  for(i=0;i<10000;i++);
-		  Uart2_SendString(cmd2);
+		  //for(i=0;i<10000;i++);
+		  //Uart2_SendString(cmd2);
 			edge.up=FALSE;
       }
 		if(edge.down==TRUE)
@@ -344,15 +344,15 @@ void main(void)
 			cmd2[33]='5';
 			cmd2[34]='5';
 		 Uart2_SendString(cmd1);
-		 for(i=0;i<10000;i++);
-		 Uart2_SendString(cmd2);
+		 //for(i=0;i<10000;i++);
+		 //Uart2_SendString(cmd2);
      edge.down=FALSE;
       }
 		
 		id_read_x(cmd1);
 		id_read_x2(cmd2);
 		uart_str_echo(&uart_rev);
-		if(cnt_1s>100)
+		if((cnt_1s>100)&&Monitor_Enable())
 		{
 		 cnt_1s=0;
 	   Uart2_SendString(cmd1);
